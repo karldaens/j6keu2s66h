@@ -1,0 +1,18 @@
+name: rename-spider-v18.7
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename JAR to PNG and verify md5
+        run: |
+          git mv spider-v18.7.jar a-v18.7.png
+          echo "045cbbca34f0b1f9b84b062cc62fb403  a-v18.7.png" | md5sum -c -
+          git config user.name "karldaens"
+          git config user.email "karldaens@outlook.com"
+          git commit -m "v18.7: rename spider-v18.7.jar to a-v18.7.png"
+          git push
