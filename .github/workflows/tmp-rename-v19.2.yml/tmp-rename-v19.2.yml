@@ -1,0 +1,26 @@
+name: tmp-rename-v19.2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename spider-v19.2.jar to a-v19.2.png and verify md5
+        run: |
+          git mv spider-v19.2.jar a-v19.2.png
+          ACTUAL=$(md5sum a-v19.2.png | awk '{print $1}')
+          if [ "$ACTUAL" != "50ea1b2c1cf633623f712d6eee501acb" ]; then
+            echo "md5 mismatch: expected 50ea1b2c1cf633623f712d6eee501acb, got $ACTUAL"
+            exit 1
+          fi
+          echo "a-v19.2.png: OK"
+          git config user.name "karldaens"
+          git config user.email "karldaens@users.noreply.github.com"
+          git commit -m "Rename spider-v19.2.jar to a-v19.2.png"
+          git push
