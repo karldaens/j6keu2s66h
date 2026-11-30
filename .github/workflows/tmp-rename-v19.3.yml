@@ -1,0 +1,24 @@
+name: tmp-rename-v19.3
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename spider-v19.3.jar to a-v19.3.png and verify md5
+        run: |
+          git mv spider-v19.3.jar a-v19.3.png
+          echo "99b8ef4469c3411e82c7a72de88ece95  a-v19.3.png" | md5sum -c -
+          echo "a-v19.3.png: OK"
+      - name: Commit and push rename
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "File renamed without changes"
+          git push
